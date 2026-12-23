@@ -62,12 +62,13 @@ function route() {
 // ---------- sending ----------
 const chosen = () => PILLARS.find(p => p.id === form.pillar.value);
 
-// The Gmail button starts an email that already has the pillar in its subject.
+// The form and the Gmail button both open with the chosen pillar filled in.
 function links() {
   const p = chosen();
   const q = encodeURIComponent;
   const body = "My name:\nTown or city:\nMy story:\n\nVideo link (or attach your photo or video):\n";
   $("gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${q(CONFIG.email)}&su=${q((p ? p.name : "My pillar") + ": ")}&body=${q(body)}`;
+  if (CONFIG.formUrl) $("open").href = formLink();
 }
 
 function formLink() {
@@ -78,13 +79,7 @@ function formLink() {
 }
 
 form.addEventListener("change", links);
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  const a = Object.assign(document.createElement("a"), { href: formLink(), target: "_blank", rel: "noopener" });
-  document.body.append(a);
-  a.click();
-  a.remove();
-});
+form.addEventListener("submit", e => e.preventDefault());
 $("copyAddr").onclick = async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(CONFIG.email); b.textContent = "Copied"; }
