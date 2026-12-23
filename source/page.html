@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Protocol to 100</title>
+<meta name="claude:search" content="A pilot community website for Protocol to 100. Visitors pick one of four pillars, Positivity, Fitness, Healthy Eating or Relationships, and share a story, photo or video by form or email. Yellow sunrise sky, green hills and trees.">
+<meta name="description" content="Share a story, photo or video that helps someone live long and live well. Four pillars: Positivity, Fitness, Healthy Eating and Relationships.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+@@SYM@@
+<header>
+  <a class="brand" href="#home">Protocol to 100</a>
+  <nav aria-label="Main">
+    <a class="opt" href="#pillars">The four pillars</a>
+    <a class="opt" href="#how">How it works</a>
+    <a class="btn small" href="#share">Share yours</a>
+  </nav>
+</header>
+
+<main>
+<div id="home">
+  <section class="hero">
+    @@SCENE@@
+    <div class="hero-in">
+      <h1 aria-label="Protocol to 100">Protocol <span class="nb">to 10@@ZERO@@</span></h1>
+      <p class="tag">Spreading positivity and well-being, for the good of humanity</p>
+      <div class="pills">@@PILLS@@</div>
+      <a class="btn" href="#share">Share your entry</a>
+    </div>
+  </section>
+
+  <section class="band cream" id="pillars">
+    <h2>Pick the pillar your story belongs to</h2>
+    <p class="lead">Every entry lives under one of these four. Open one to see ideas for what to share and to read what others have sent.</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="band sun" id="how">
+    <h2>Small stories travel far</h2>
+    <p class="lead">You don't need a fancy camera or perfect words. If it helped you, it may help someone else.</p>
+    <ol class="steps">
+      <li><b>Choose a pillar</b><span>Positivity, Fitness, Healthy Eating or Relationships.</span></li>
+      <li><b>Send your entry</b><span>A short video, a photo or a few sentences. Use the entry form, or email it.</span></li>
+      <li><b>Allan reads it first</b><span>Nothing goes public until Allan has looked at it. Approved entries appear under their pillar.</span></li>
+    </ol>
+  </section>
+</div>
+
+<div id="room" hidden></div>
+
+<section class="band green" id="share">
+  <div class="share">
+    <div class="side">
+      <h2>Share your entry</h2>
+      <p>Tell it the way you would tell a friend.</p>
+      <div class="mail">
+        <h3>Prefer email?</h3>
+        <p>Send your video, photo or story to</p>
+        <p><a id="mailLink" class="addr" href="#share"></a></p>
+        <p>Put the pillar in the subject line, for example “Fitness: my morning walk”. For a big video, send a YouTube or Google Drive link.</p>
+        <p class="row"><a class="btn ghost" id="gmail" target="_blank" rel="noopener" href="#share">Write it in Gmail</a>
+        <button type="button" class="btn ghost" id="copyAddr">Copy address</button></p>
+      </div>
+    </div>
+
+    <form id="form" class="card">
+      <fieldset><legend>Which pillar does it belong to?</legend><div class="picks">@@RADIOS@@</div></fieldset>
+      <div id="viaForm">
+        <button class="btn" id="open">Open the entry form</button>
+        <p class="fine">The form opens in Google with your pillar already chosen. Google asks you to sign in so it can accept your photo or video.</p>
+      </div>
+      <p id="soon" class="soon" hidden>The upload form is being set up. For now, please send your entry by email.</p>
+      <div class="before">
+        <h3>Before you send</h3>
+        <ul>
+          <li>It should be your own story, photo or video.</li>
+          <li>Ask everyone who appears in it if they are happy to be shown.</li>
+          <li>If you are under 18, ask a parent or guardian to send it for you.</li>
+          <li>Leave out home addresses, phone numbers and other private details.</li>
+        </ul>
+      </div>
+      <p class="fine">Sending an entry means Protocol to 100 may share it on this website and its YouTube channel. Your email address is never published. You can ask for your entry to be removed at any time.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="big">See you at 100!</p>
+  <p><a id="yt" href="#home">Watch on YouTube</a></p>
+  <p class="fine">Entries are personal experiences, not medical advice. Please talk to your doctor before changing your exercise, food or medicine.</p>
+</footer>
+<script src="config.js"></script>
+<script src="entries.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
